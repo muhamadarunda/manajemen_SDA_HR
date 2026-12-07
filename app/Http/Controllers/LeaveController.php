@@ -9,6 +9,7 @@ use App\Models\LeaveType;
 use App\Services\LeaveService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
@@ -160,11 +161,33 @@ class LeaveController extends Controller
         return back()->with('status', 'Pengajuan cuti berhasil dibatalkan.');
     }
 
-    public function downloadDocument(LeaveRequest $leaveRequest): BinaryFileResponse
+    public function downloadDocument(LeaveRequest $leaveRequest): Response|BinaryFileResponse
     {
         Gate::authorize('view', $leaveRequest);
 
-        if (! $leaveRequest->document_path || ! Storage::disk('local')->exists($leaveRequest->document_path)) {
+        if (! $leaveRequest->document_path) {
+            abort(404, 'Dokumen pendukung tidak ditemukan.');
+        }
+
+        if (str_starts_with($leaveRequest->document_path, 'data:')) {
+            if (! preg_match('/^data:([^;]+);base64,(.+)$/s', $leaveRequest->document_path, $matches)) {
+                abort(404, 'Format dokumen pendukung tidak valid.');
+            }
+
+            $mime = $matches[1];
+            $binary = base64_decode($matches[2], true);
+
+            if ($binary === false) {
+                abort(404, 'Dokumen pendukung rusak.');
+            }
+
+            return response($binary, 200, [
+                'Content-Type' => $mime,
+                'Content-Disposition' => 'inline',
+            ]);
+        }
+
+        if (! Storage::disk('local')->exists($leaveRequest->document_path)) {
             abort(404, 'Dokumen pendukung tidak ditemukan.');
         }
 

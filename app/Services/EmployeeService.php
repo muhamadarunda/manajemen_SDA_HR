@@ -37,7 +37,7 @@ class EmployeeService
 
             $photoPath = null;
             if ($photo) {
-                $photoPath = $photo->store('employees/photos', 'public');
+                $photoPath = $this->storeProfilePhoto($photo);
             }
 
             $employeeData = collect($data)->only([
@@ -151,10 +151,10 @@ class EmployeeService
             $payload = collect($data)->only($updatable)->toArray();
 
             if ($photo) {
-                if ($employee->profile_photo_path) {
+                if ($employee->profile_photo_path && ! str_starts_with($employee->profile_photo_path, 'data:')) {
                     Storage::disk('public')->delete($employee->profile_photo_path);
                 }
-                $payload['profile_photo_path'] = $photo->store('employees/photos', 'public');
+                $payload['profile_photo_path'] = $this->storeProfilePhoto($photo);
             }
 
             $actorId = $actor?->id ?? Auth::id();
@@ -254,5 +254,16 @@ class EmployeeService
                 ]
             );
         }
+    }
+
+    private function storeProfilePhoto(UploadedFile $photo): string
+    {
+        if (config('filesystems.store_uploads_in_database')) {
+            $mime = $photo->getMimeType() ?: 'image/jpeg';
+
+            return 'data:'.$mime.';base64,'.base64_encode((string) file_get_contents($photo->getRealPath()));
+        }
+
+        return $photo->store('employees/photos', 'public');
     }
 }

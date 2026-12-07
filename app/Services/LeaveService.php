@@ -116,7 +116,15 @@ class LeaveService
                 }
             }
 
-            $documentPath = $document ? $document->store('leave-documents', 'local') : null;
+            $documentPath = null;
+            if ($document) {
+                if (config('filesystems.store_uploads_in_database')) {
+                    $mime = $document->getMimeType() ?: 'application/octet-stream';
+                    $documentPath = 'data:'.$mime.';base64,'.base64_encode((string) file_get_contents($document->getRealPath()));
+                } else {
+                    $documentPath = $document->store('leave-documents', 'local');
+                }
+            }
             $initialStatus = $employee->supervisor_id ? 'pending_supervisor' : 'pending_hr';
 
             $leaveRequest = LeaveRequest::create([

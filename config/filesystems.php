@@ -15,6 +15,8 @@ return [
 
     'default' => env('FILESYSTEM_DISK', 'local'),
 
+    'store_uploads_in_database' => (bool) env('STORAGE_IN_DATABASE', false),
+
     /*
     |--------------------------------------------------------------------------
     | Filesystem Disks

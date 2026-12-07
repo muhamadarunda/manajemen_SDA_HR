@@ -14,7 +14,12 @@
     <div class="card-header">
         <div class="flex-gap">
             @if($employee->profile_photo_path)
-                <img src="{{ asset('storage/' . $employee->profile_photo_path) }}" alt="{{ $employee->full_name }}" style="width:48px;height:48px;border-radius:6px;object-fit:cover;border:1px solid var(--border-color);">
+                @php
+                    $photoSrc = str_starts_with($employee->profile_photo_path, 'data:')
+                        ? $employee->profile_photo_path
+                        : asset('storage/' . $employee->profile_photo_path);
+                @endphp
+                <img src="{{ $photoSrc }}" alt="{{ $employee->full_name }}" style="width:48px;height:48px;border-radius:6px;object-fit:cover;border:1px solid var(--border-color);">
             @endif
             <div>
                 <h2 class="card-title">{{ $employee->full_name }}</h2>
