@@ -10,4 +10,5 @@
 /.env
 /.env.backup
 /.env.production
+/.env.vercel
 /.git
