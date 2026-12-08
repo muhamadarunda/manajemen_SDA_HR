@@ -25,12 +25,29 @@ use App\Services\PayrollService;
 use App\Services\ShiftSchedulingService;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        $demoPassword = Hash::make('Password123!');
+        $configuredDemoPwd = env('SEED_DEMO_PASSWORD');
+        $configuredAdminPwd = env('SEED_ADMIN_PASSWORD');
+
+        $rawDemoPassword = is_string($configuredDemoPwd) && $configuredDemoPwd !== ''
+            ? $configuredDemoPwd
+            : Str::password(16);
+
+        $rawAdminPassword = is_string($configuredAdminPwd) && $configuredAdminPwd !== ''
+            ? $configuredAdminPwd
+            : $rawDemoPassword;
+
+        if (! $configuredDemoPwd) {
+            $this->command?->warn("SEED_DEMO_PASSWORD tidak disetel di .env. Password acak dibuat untuk sesi lokal ini: {$rawDemoPassword}");
+        }
+
+        $demoPassword = Hash::make($rawDemoPassword);
+        $adminPassword = Hash::make($rawAdminPassword);
         $year = (int) now()->year;
 
         // 1. System Settings
@@ -126,7 +143,7 @@ class DatabaseSeeder extends Seeder
         $adminUser = User::create([
             'name' => 'Raka Pratama',
             'email' => 'admin@hris.local',
-            'password' => $demoPassword,
+            'password' => $adminPassword,
             'role' => 'system_admin',
             'is_active' => true,
             'can_access_payroll' => false,

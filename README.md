@@ -66,18 +66,18 @@ No runtime CDN calls are made for facial recognition models. If you upgrade `@vl
 
 ---
 
-## Local Demonstration Accounts
+## Demonstration Accounts
 
-> **Important:** These credentials are for **local demonstration only**. Public registration is disabled.
+> **Important:** Public registration is disabled, and account passwords are never hardcoded in the repository. For local development, set `SEED_ADMIN_PASSWORD` and `SEED_DEMO_PASSWORD` in `.env` before seeding (or let the seeder generate a random password printed once in the terminal). For live portfolio evaluation, request reviewer credentials via the portfolio site.
 
 | Role | Email | Password |
 | :--- | :--- | :--- |
-| System Administrator | `admin@hris.local` | `Password123!` |
-| HR Manager | `hr.manager@hris.local` | `Password123!` |
-| HR Staff | `hr.staff@hris.local` | `Password123!` |
-| Supervisor (Production) | `supervisor@hris.local` | `Password123!` |
-| Payroll Officer | `payroll@hris.local` | `Password123!` |
-| Employee (Operator) | `employee@hris.local` | `Password123!` |
+| System Administrator | `admin@hris.local` | *(Configured via `.env` / Private)* |
+| HR Manager | `hr.manager@hris.local` | *(Request Access / `.env`)* |
+| HR Staff | `hr.staff@hris.local` | *(Request Access / `.env`)* |
+| Supervisor (Production) | `supervisor@hris.local` | *(Request Access / `.env`)* |
+| Payroll Officer | `payroll@hris.local` | *(Request Access / `.env`)* |
+| Employee (Operator) | `employee@hris.local` | *(Request Access / `.env`)* |
 
 ---
 

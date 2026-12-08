@@ -137,16 +137,18 @@ Aplikasi dibangun sebagai **monolit modular** yang 100% mandiri (*self-contained
 
 ## 4. Akun Demo & Hak Akses Pengguna (Role Matrix)
 
-Sistem telah dilengkapi dengan 6 akun demo siap pakai. Semua akun menggunakan kata sandi yang sama untuk mempermudah evaluasi lokal:
+Sistem dilengkapi dengan 6 akun peran utama. Demi keamanan repositori publik dan deployment live, kata sandi **tidak ditulis di dalam kode sumber**:
+- **Instalasi Lokal**: Atur variabel `SEED_ADMIN_PASSWORD` dan `SEED_DEMO_PASSWORD` di file `.env` sebelum menjalankan `php artisan migrate:fresh --seed` (jika dikosongkan, sistem akan membuat kata sandi acak yang ditampilkan satu kali di terminal).
+- **Demo Live Portofolio**: Silakan ajukan permohonan akses (*Request Access*) melalui halaman portofolio pengembang untuk mendapatkan kata sandi peninjauan.
 
 | Peran (Role) | Email Login | Kata Sandi | Wewenang & Lingkup Kerja |
 | :--- | :--- | :--- | :--- |
-| **System Administrator** | `admin@hris.local` | `Password123!` | Kelola akun pengguna, konfigurasi parameter sistem, monitor audit log teknis. *(Tidak memiliki akses ke gaji/biometrik rahasia)*. |
-| **HR Manager** | `hr.manager@hris.local` | `Password123!` | Akses menyeluruh data karyawan, struktur organisasi, persetujuan akhir lembur & cuti, master data shift, lokasi pabrik, dan laporan HR. |
-| **HR Staff** | `hr.staff@hris.local` | `Password123!` | Input & pembaruan data operasional karyawan, pemantauan log kehadiran harian, dan pencetakan rekapitulasi administratif. |
-| **Supervisor** | `supervisor@hris.local` | `Password123!` | Pemantauan kehadiran tim, penugasan shift kerja, peninjauan & persetujuan tahap pertama untuk cuti dan lembur karyawan di bawah supervisinya. |
-| **Payroll Officer** | `payroll@hris.local` | `Password123!` | Pengelolaan komponen gaji, pemrosesan simulasi penggajian, perhitungan lembur/potongan alpa, publikasi slip gaji, dan pelaporan keuangan. |
-| **Employee (Karyawan)** | `employee@hris.local` | `Password123!` | Pendaftaran biometrik wajah, check-in/check-out absensi dengan kamera & GPS, pengajuan cuti, pengajuan lembur, dan pengunduhan slip gaji pribadi. |
+| **System Administrator** | `admin@hris.local` | *(Diatur via `.env` / Privat)* | Kelola akun pengguna, konfigurasi parameter sistem, monitor audit log teknis. *(Tidak memiliki akses ke gaji/biometrik rahasia)*. |
+| **HR Manager** | `hr.manager@hris.local` | *(Ajukan Akses / `.env`)* | Akses menyeluruh data karyawan, struktur organisasi, persetujuan akhir lembur & cuti, master data shift, lokasi pabrik, dan laporan HR. |
+| **HR Staff** | `hr.staff@hris.local` | *(Ajukan Akses / `.env`)* | Input & pembaruan data operasional karyawan, pemantauan log kehadiran harian, dan pencetakan rekapitulasi administratif. |
+| **Supervisor** | `supervisor@hris.local` | *(Ajukan Akses / `.env`)* | Pemantauan kehadiran tim, penugasan shift kerja, peninjauan & persetujuan tahap pertama untuk cuti dan lembur karyawan di bawah supervisinya. |
+| **Payroll Officer** | `payroll@hris.local` | *(Ajukan Akses / `.env`)* | Pengelolaan komponen gaji, pemrosesan simulasi penggajian, perhitungan lembur/potongan alpa, publikasi slip gaji, dan pelaporan keuangan. |
+| **Employee (Karyawan)** | `employee@hris.local` | *(Ajukan Akses / `.env`)* | Pendaftaran biometrik wajah, check-in/check-out absensi dengan kamera & GPS, pengajuan cuti, pengajuan lembur, dan pengunduhan slip gaji pribadi. |
 
 ---
 

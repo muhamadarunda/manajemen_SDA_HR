@@ -11,4 +11,5 @@
 /.env.backup
 /.env.production
 /.env.vercel
+/.credentials.local*
 /.git

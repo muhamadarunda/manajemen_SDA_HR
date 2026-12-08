@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class EmployeeService
 {
@@ -28,7 +29,7 @@ class EmployeeService
                 $user = User::create([
                     'name' => $data['full_name'],
                     'email' => $data['email'],
-                    'password' => Hash::make($data['initial_password'] ?? 'Password123!'),
+                    'password' => Hash::make($data['initial_password'] ?? Str::password(16)),
                     'role' => $data['user_role'] ?? 'employee',
                     'is_active' => true,
                 ]);

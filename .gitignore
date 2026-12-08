@@ -4,6 +4,7 @@ ou*.log
 .env.backup
 .env.production
 .env.vercel
+.credentials.local*
 .phpactor.json
 .phpunit.result.cache
 /.fleet
